@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Твои планы",
+  "short_name": "Твои планы",
+  "description": "Личный календарь, события и напоминания.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "icons": [
+    {"src": "/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "prefer_related_applications": false
+}

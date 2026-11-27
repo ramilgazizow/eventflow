@@ -1,0 +1,54 @@
+.kai-page {max-width: 920px; margin: 0 auto}
+.kai-page .page-heading h1 {margin-top: 0}
+.kai-panel {background: var(--surface); border: 1px solid var(--border); border-radius: 23px; padding: 24px; margin-bottom: 16px; min-width: 0}
+.kai-modes {width: fit-content; max-width: 100%}
+.kai-modes button {min-height: 38px; padding: 8px 13px; font-size: 12px}
+.kai-search {max-width: 550px}
+.kai-search-field {margin: 0; max-width: none; padding-left: 13px}
+.kai-search-field input {font-size: 16px; width: 100%; min-width: 0}
+.kai-search>.hint {margin: 10px 0}
+.kai-matches, .kai-day ul, .kai-conflicts ul {padding: 0; margin: 0; list-style: none}
+.kai-matches {margin-top: 8px; border: 1px solid var(--border); border-radius: 13px; max-height: 260px; overflow: auto}
+.kai-matches li + li {border-top: 1px solid var(--border)}
+.kai-matches button {width: 100%; min-height: 44px; display: flex; gap: 10px; align-items: center; justify-content: space-between; text-align: left; padding: 9px 13px; overflow-wrap: anywhere}
+.kai-matches button:hover, .kai-matches button:focus-visible {background: var(--surface2)}
+.kai-matches button:focus-visible {outline-offset: -3px}
+.kai-panel > .text-btn, .kai-panel > .hint {margin-top: 10px}
+.kai-result-head, .kai-group-actions, .kai-status, .kai-calendar-toolbar, .kai-weekbar {display: flex; align-items: center; flex-wrap: wrap; gap: 9px}
+.kai-result-head {justify-content: space-between; margin-bottom: 8px; overflow-wrap: anywhere}
+.kai-result-head h2 {margin: 0 0 4px}
+.kai-group-actions {gap: 12px}
+.kai-saved {display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: 12px; font-weight: 700}
+.kai-saved svg {color: #6bb9ed}
+.kai-remove {color: var(--muted)}
+.kai-status {gap: 7px}
+.kai-status .hint {margin: 0}
+.kai-status .hint span {display: inline-block; margin-inline-start: 6px}
+.kai-status .hint span:first-child {margin-inline-start: 0}
+.kai-status .icon-btn {width: 34px; height: 34px}
+.kai-weekbar {padding: 12px 0; margin-top: 8px; border-block: 1px solid var(--border); font-size: 13px}
+.kai-weekbar .icon-btn {width: 36px; height: 36px}
+.kai-day {margin: 18px 0 0}
+.kai-day h3 {font-size: 13px; margin: 0 0 8px; text-transform: capitalize}
+.kai-day li {display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; border-left: 3px solid #74c5f5; border-radius: 9px; padding: 9px 12px; background: var(--surface2); margin-bottom: 6px}
+.kai-time {font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; padding-top: 2px}
+.kai-lesson {min-width: 0; overflow-wrap: anywhere; font-size: 14px}
+.kai-lesson p {color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.4}
+.kai-empty {display: grid; gap: 6px; padding: 16px 0; font-size: 14px}
+.kai-source {display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); margin-top: 14px; text-underline-offset: 3px}
+.kai-calendar-toolbar {margin: 0 0 16px}
+.kai-calendar-toolbar > button {min-height: 36px; padding: 7px 10px}
+.kai-layer-toggle[aria-pressed=true] {border-color: #74c5f5}
+.kai-conflict-label {grid-column: 1 / -1; padding-right: 12px; font-size: 11px; font-weight: 700; color: var(--text)}
+.fc .kai-conflict-event {box-shadow: inset 3px 0 #853300}
+.kai-conflicts {margin: 18px 0; padding: 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px}
+.kai-conflicts li {margin-top: 8px; font-size: 13px; overflow-wrap: anywhere}
+
+@media (max-width: 700px) {
+  .kai-panel {padding: 16px; border-radius: 17px}
+  .kai-result-head .secondary {font-size: 12px; min-height: 40px}
+  .kai-weekbar {gap: 7px; font-size: 12px}
+  .kai-day li {gap: 9px; padding: 9px}
+  .kai-time {font-size: 11px}
+  .sidebar.visible {overflow-y: auto; overscroll-behavior: contain}
+}

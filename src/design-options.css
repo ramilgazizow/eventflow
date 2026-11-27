@@ -1,0 +1,183 @@
+/* The original planner stays in planner.css. Only the selected variant applies below. */
+.design-picker, .theme-options { min-inline-size: 0; margin: 16px 0 0; }
+.design-picker legend, .theme-options legend { color: var(--text); font-size: 13px; margin-bottom: 8px; }
+.design-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.design-option { position: relative; min-width: 0; cursor: pointer; margin: 0; }
+.design-option > input { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; }
+.design-option-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  height: 100%;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface2);
+}
+.design-option:hover .design-option-card { background: var(--hover); }
+.design-option > input:checked + .design-option-card { border-color: var(--accent); }
+.design-option > input:focus-visible + .design-option-card { outline: 2px solid var(--accent); outline-offset: 2px; }
+.design-option-text { display: block; padding: 0 4px 4px; min-width: 0; }
+.design-option-text strong { display: block; padding-inline-end: 20px; color: var(--text); font-weight: 600; }
+.design-option-text small, .design-picker-note { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 4px; }
+.design-picker-note { margin-top: 8px; }
+.design-option-check { display: none; position: absolute; inset: auto 12px 12px auto; color: var(--accent); }
+.design-option input:checked + .design-option-card .design-option-check { display: block; }
+.design-option input:checked + .design-option-card small { padding-inline-end: 20px; }
+.appearance-settings .theme-picker { margin-top: 0; }
+
+/* Each sample shows the arrangement of navigation, week and agenda. */
+.design-preview {
+  --preview-bg: #20211d;
+  --preview-surface: #32342b;
+  --preview-ink: #a4a497;
+  --preview-accent: #d9eb83;
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr);
+  min-width: 0;
+  height: 88px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--preview-bg);
+}
+.design-preview[data-preview=grid] { --preview-bg: #1c2938; --preview-surface: #324154; --preview-ink: #a0b8d2; --preview-accent: #a0c6f6; border-radius: 4px; }
+.design-preview[data-preview=notebook] { --preview-bg: #423327; --preview-surface: #584337; --preview-ink: #d0b39b; --preview-accent: #edb887; }
+.design-preview-rail { display: grid; gap: 6px; padding: 8px 4px; align-content: start; background: var(--preview-surface); }
+.design-preview-rail i { display: block; background: var(--preview-ink); height: 3px; border-radius: 2px; opacity: .45; }
+.design-preview-rail i:first-child { background: var(--preview-accent); opacity: 1; }
+.design-preview-page { display: grid; align-content: start; gap: 7px; padding: 8px; }
+.design-preview-date { width: 52%; height: 7px; border-radius: 2px; background: var(--preview-ink); }
+.design-preview-week, .design-preview-agenda { display: grid; gap: 3px; }
+.design-preview-week { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.design-preview-week i { height: 10px; background: var(--preview-surface); border-radius: 2px; }
+.design-preview-week i:nth-child(3) { background: var(--preview-accent); }
+.design-preview-agenda i { height: 6px; background: var(--preview-surface); border-radius: 2px; }
+.design-preview[data-preview=grid] .design-preview-agenda { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.design-preview[data-preview=grid] .design-preview-agenda i { height: 14px; }
+.design-preview[data-preview=notebook] .design-preview-week i { height: 4px; border-radius: 0; }
+.design-preview[data-preview=notebook] .design-preview-agenda { border-inline-start: 1px solid var(--preview-accent); padding-inline-start: 5px; }
+.design-preview[data-preview=notebook] .design-preview-agenda i { height: 5px; background: var(--preview-ink); opacity: .5; }
+
+/* Grid · a cool, compact calendar with separate event tiles. */
+:root[data-design=grid] {
+  --bg: #171e27;
+  --surface: #202a36;
+  --surface2: #1b2430;
+  --hover: #2a3746;
+  --border: #37495c;
+  --text: #eef4fa;
+  --secondary-text: #cfdeec;
+  --muted: #a1b4c8;
+  --accent: #a8ceff;
+  --accent-fill: #a8ceff;
+  --accent-text: #172840;
+  --primary-fill: #dceaff;
+  --primary-ink: #192f4b;
+}
+:root[data-design=grid][data-theme=light] {
+  --bg: #f0f4f9;
+  --surface: #fbfdff;
+  --surface2: #e7eef7;
+  --hover: #e0ebfa;
+  --border: #c7d4e4;
+  --text: #1b3046;
+  --secondary-text: #344c65;
+  --muted: #4d6279;
+  --accent: #224f8d;
+  --accent-fill: #bfd8fb;
+  --primary-fill: #254d7e;
+  --primary-ink: #f8fbff;
+}
+[data-design=grid] .side-nav button, [data-design=grid] .sidebar-bottom > button { border-radius: 4px; min-height: 36px; }
+[data-design=grid] .brand-icon, [data-design=grid] .mobile-brand .brand-icon, [data-design=grid] .primary,
+[data-design=grid] .secondary, [data-design=grid] .icon-btn, [data-design=grid] .mini { border-radius: 6px; }
+[data-design=grid] .main-content { max-width: 1520px; }
+[data-design=grid] .day-heading h1 { font-family: inherit; font-size: clamp(32px, 4vw, 50px); font-weight: 600; }
+[data-design=grid] .week-panel { padding: 12px 16px; margin-bottom: 16px; }
+[data-design=grid] .week-strip { gap: 0; border: 1px solid var(--border); border-radius: 6px; }
+[data-design=grid] .day-chip { border-radius: 0; height: 64px; }
+[data-design=grid] .day-chip + .day-chip { border-inline-start: 1px solid var(--border); }
+[data-design=grid] .day-chip:first-child { border-radius: 5px 0 0 5px; }
+[data-design=grid] .day-chip:last-child { border-radius: 0 5px 5px 0; }
+[data-design=grid] .day-chip.selected b { font-family: inherit; font-size: 22px; font-weight: 600; }
+[data-design=grid] :is(.week-panel,.mini-month,.next-panel,.settings-card,.month-picker,.month-no-events,.full-calendar,.kai-panel,.event-card,.month-agenda-card,.reminder-row,.empty,.notice) { border-radius: 8px; }
+[data-design=grid] .events-list { gap: 8px; background: transparent; border: 0; }
+[data-design=grid] .events-list .event-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+[data-design=grid] .events-list .event-card:hover { background: var(--hover); }
+[data-design=grid] .month-date { border-radius: 5px; }
+[data-design=grid] .month-dates { gap: 2px; }
+[data-design=grid] .month-selected-heading, [data-design=grid] .month-picker h2 { margin-bottom: 12px; }
+[data-design=grid] .month-agenda-card { min-height: 88px; padding: 12px; }
+
+@media (min-width: 961px) {
+  [data-design=grid] .sidebar { width: 208px; }
+  [data-design=grid] .workspace { width: calc(100% - 208px); margin-left: 208px; }
+  [data-design=grid] .dashboard { grid-template-columns: minmax(0, 1fr) 224px; gap: 16px; }
+}
+@media (min-width: 1180px) {
+  [data-design=grid] .events-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-design=grid] .event-card:not(.compact) { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  [data-design=grid] .event-card:not(.compact) .event-time { display: flex; align-items: baseline; gap: 8px; min-height: 0; border: 0; padding: 0; }
+  [data-design=grid] .event-card:not(.compact) .event-end::before { content: '– '; }
+  [data-design=grid] .event-card:not(.compact) .event-actions { margin-top: auto; }
+}
+
+/* Notebook · a warm page, unboxed weekdays and a ruled agenda. */
+:root[data-design=notebook] {
+  --bg: #221e1b;
+  --surface: #2b2520;
+  --surface2: #26211d;
+  --hover: #382f28;
+  --border: #4a3e34;
+  --text: #f3e8da;
+  --secondary-text: #deccba;
+  --muted: #b8a28d;
+  --accent: #edbc91;
+  --accent-fill: #eab78d;
+  --accent-text: #342317;
+  --primary-fill: #ebd7c4;
+  --primary-ink: #372c22;
+}
+:root[data-design=notebook][data-theme=light] {
+  --bg: #f7f0e5;
+  --surface: #fffaf1;
+  --surface2: #f2e8db;
+  --hover: #eee1d2;
+  --border: #dbccbb;
+  --text: #362b22;
+  --secondary-text: #554432;
+  --muted: #695746;
+  --accent: #8a452b;
+  --accent-fill: #efceaf;
+  --primary-fill: #5c3a32;
+  --primary-ink: #fff5e8;
+}
+[data-design=notebook] .main-content { max-width: 1320px; }
+[data-design=notebook] .day-heading h1 { font-size: clamp(44px, 5.2vw, 72px); }
+[data-design=notebook] .section-heading h2, [data-design=notebook] .next-panel h2 { font-family: var(--display); font-weight: 400; }
+[data-design=notebook] .week-panel { background: transparent; border: 0; border-block: 1px solid var(--border); border-radius: 0; padding: 12px 0; }
+[data-design=notebook] .week-strip { gap: 2px; }
+[data-design=notebook] .day-chip { background: transparent; }
+[data-design=notebook] .day-chip:hover { background: var(--hover); }
+[data-design=notebook] .day-chip.selected { background: var(--accent-fill); }
+[data-design=notebook] .events-list { background: transparent; border: 0; border-radius: 0; }
+[data-design=notebook] .events-list .event-card { border-radius: 0; border-top: 1px solid var(--border); }
+[data-design=notebook] .events-list .event-card:last-child { border-bottom: 1px solid var(--border); }
+[data-design=notebook] .event-time { position: relative; padding-inline-end: 12px; }
+[data-design=notebook] .event-time::after { content: ''; position: absolute; width: 7px; height: 7px; inset-block-start: 10px; inset-inline-end: -4px; border-radius: 50%; background: var(--category, var(--accent)); }
+[data-design=notebook] .mini-month, [data-design=notebook] .next-panel { border-radius: 8px; }
+[data-design=notebook] .month-agenda-card { background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--border); }
+[data-design=notebook] .month-agenda-cards { gap: 0; }
+[data-design=notebook] .kai-day li { background: transparent; border-inline-start-color: var(--accent); border-bottom: 1px solid var(--border); border-radius: 0; }
+
+@media (min-width: 1151px) {
+  [data-design=notebook] .main-content { padding-inline: 48px; }
+  [data-design=notebook] .dashboard { gap: 32px; }
+}
+@media (max-width: 560px) {
+  .design-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .design-option-card { align-items: center; grid-template-columns: minmax(76px, .5fr) minmax(0, 1fr); gap: 8px; }
+  .design-option-text { padding: 0 4px; }
+  .design-option-check { inset-block-start: 10px; inset-block-end: auto; }
+}
