@@ -3,12 +3,14 @@ import {readLocal, writeLocal} from './data';
 import {fetchKaiMatches, fetchKaiSchedule, validKaiQuery, validKaiSelection} from './kai-source';
 import type {KaiMode, KaiSchedule, KaiSelection} from './kai-types';
 
+import {kaiSelectionKey} from '../supabase/functions/_shared/kai-identity.ts';
+export {kaiSelectionKey};
+
 const cacheKey = 'eventflow-kai-timetables-v1';
 const refreshInterval = 15 * 60_000;
 type Cache = Record<string, KaiSchedule>;
 type ScheduleState = {key: string; data: KaiSchedule | null; loading: boolean; error: string};
 
-export const kaiSelectionKey = (choice: KaiSelection) => [choice.mode, choice.id, choice.form ?? ''].join(':');
 export const sameKaiSelection = (a: KaiSelection | null, b: KaiSelection | null) =>
   !!a && !!b && kaiSelectionKey(a) === kaiSelectionKey(b);
 

@@ -46,13 +46,14 @@ export function EventEditor({event,date,zone,onSave,onClose}:{event?:Plan;date:s
  </form></Modal>;
 }
 export function ZoneSelect({value,onChange}:{value:string;onChange:(s:string)=>void}){const zones=[...new Set([value,...Intl.supportedValuesOf('timeZone')])];return <select value={value} onChange={e=>onChange(e.target.value)}>{zones.map(z=><option key={z} value={z}>{z.replaceAll('_',' ')}</option>)}</select>}
-export function EventCard({event,zone,onEdit,onDelete,onComplete,onDetail,compact=false}:{event:Occurrence;zone:string;onEdit:()=>void;onDelete:()=>void;onComplete:()=>void;onDetail:()=>void;compact?:boolean}){
+export function EventCard({event,zone,onEdit,onDelete,onComplete,onDetail,compact=false,timeline=false}:{event:Occurrence;zone:string;onEdit:()=>void;onDelete:()=>void;onComplete:()=>void;onDetail:()=>void;compact?:boolean;timeline?:boolean}){
  const startsAt = DateTime.fromISO(event.occurrence_start, {zone});
  const endsAt = DateTime.fromISO(event.occurrence_end, {zone});
  const reminder = event.reminders.length ? Math.min(...event.reminders) : null;
  const reminderText = reminder === null ? "Без напоминания" : "За " + (reminder < 60 ? reminder + " мин" : reminder === 60 ? "1 час" : "1 день");
  const done = event.status === "done";
- return <article className={["event-card", done && "done", compact && "compact"].filter(Boolean).join(" ")} style={{"--category": colors[event.category] ?? colors["Другое"]} as React.CSSProperties}>
+ const kaiLesson=!!(event.kai||event.kai_key);
+ return <article className={["event-card", done && "done", compact && "compact", timeline && "timeline", kaiLesson && "kai-timeline-event"].filter(Boolean).join(" ")} style={{"--category": colors[event.category] ?? colors["Другое"]} as React.CSSProperties}>
   <div className="event-time">
    {event.all_day ? <strong>Весь день</strong> : <>
     <time dateTime={event.occurrence_start}>{startsAt.toFormat("HH:mm")}</time>
@@ -60,18 +61,19 @@ export function EventCard({event,zone,onEdit,onDelete,onComplete,onDetail,compac
    </>}
   </div>
   <div className="event-body">
-   <span className="category"><span/>{event.category}{event.recurrence_rule && <Repeat2 size={16} aria-label="Повторяется"/>}</span>
+   <span className="category"><span/>{kaiLesson?(timeline?'Пара КАИ':'Расписание КАИ'):event.category}{event.recurrence_rule && <Repeat2 size={16} aria-label="Повторяется"/>}</span>
    <button className="event-title" onClick={onDetail}>{event.title}</button>
    {event.location && <div className="meta"><MapPin size={16}/><span>{event.location}</span></div>}
-   {!compact && <div className="meta reminder-note">{reminder !== null && <Bell size={16}/>}<span>{reminderText}</span></div>}
+   {!compact && !kaiLesson && (!timeline || reminder !== null) && <div className="meta reminder-note">{reminder !== null && <Bell size={16}/>}<span>{reminderText}</span></div>}
+   {timeline && !!event.kai?.conflicts.length && <p className="meta kai-conflict-label">Пересечение с личным планом</p>}
   </div>
-  <div className="event-actions">
+  {!kaiLesson && <div className="event-actions">
    {!compact && <>
     <button className="mini" onClick={onEdit} aria-label={"Редактировать " + event.title}><Pencil size={16}/></button>
     <button className={"mini " + (done ? "checked" : "")} onClick={onComplete} aria-label={done ? "Вернуть в планы" : "Завершить " + event.title}><Check size={16}/></button>
    </>}
    <button className="mini delete" onClick={onDelete} aria-label={"Удалить " + event.title}><Trash2 size={16}/></button>
-  </div>
+  </div>}
  </article>;
 }
 export function Empty({title='На этот день планов нет',text='Добавьте событие или выберите другую дату.',action}:{title?:string;text?:string;action?:()=>void}){return <div className="empty"><span className="empty-icon"><CalendarDays size={26}/></span><h3>{title}</h3><p>{text}</p>{action&&<button className="text-btn" onClick={action}>Добавить событие <ArrowUpRight size={16}/></button>}</div>}

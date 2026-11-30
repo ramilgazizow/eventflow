@@ -37,12 +37,51 @@
 .kai-empty {display: grid; gap: 6px; padding: 16px 0; font-size: 14px}
 .kai-source {display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); margin-top: 14px; text-underline-offset: 3px}
 .kai-calendar-toolbar {margin: 0 0 16px}
-.kai-calendar-toolbar > button {min-height: 36px; padding: 7px 10px}
+.kai-calendar-toolbar > button {min-height: 36px; max-width: 100%; padding: 7px 10px; text-align: left; overflow-wrap: anywhere}
 .kai-layer-toggle[aria-pressed=true] {border-color: #74c5f5}
 .kai-conflict-label {grid-column: 1 / -1; padding-right: 12px; font-size: 11px; font-weight: 700; color: var(--text)}
 .fc .kai-conflict-event {box-shadow: inset 3px 0 #853300}
 .kai-conflicts {margin: 18px 0; padding: 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px}
 .kai-conflicts li {margin-top: 8px; font-size: 13px; overflow-wrap: anywhere}
+
+.kai-teacher-load {margin-top: 16px; padding: 16px; min-width: 0; border: 1px solid var(--border); border-radius: 15px; background: var(--surface2)}
+.kai-load-heading {display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px}
+.kai-load-heading > span {color: var(--muted); font-size: 12px}
+.kai-load-heading h4, .kai-load-windows h4 {font-size: 13px; margin: 0; overflow-wrap: anywhere}
+.kai-load-heading h4::first-letter {text-transform: uppercase}
+.kai-load-heading .hint, .kai-load-windows .hint {margin: 4px 0 0}
+.kai-load-chart {display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 12px}
+.kai-load-chart button {
+  display: grid; grid-template-areas: "count" "bar" "day"; grid-template-rows: auto 70px auto;
+  justify-items: center; align-items: center; gap: 5px; min-width: 0; padding: 6px 4px;
+  border: 1px solid transparent; border-radius: 9px; font-size: 12px; color: var(--muted);
+}
+.kai-load-chart button:hover {background: var(--hover)}
+.kai-load-chart button[aria-pressed=true] {background: var(--hover); border-color: var(--border); color: var(--text)}
+.kai-load-chart button:focus-visible {outline-offset: -2px}
+.kai-load-count {grid-area: count; color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums}
+.kai-load-label {grid-area: day; text-transform: capitalize}
+.kai-load-track {grid-area: bar; display: flex; align-items: flex-end; align-self: stretch; width: 50%; max-width: 42px; background: var(--bg); border-radius: 4px; overflow: hidden}
+.kai-load-track > span {width: 100%; height: var(--kai-load-fill); background: color-mix(in srgb, var(--accent) 60%, var(--muted)); border-radius: 4px}
+.kai-load-chart button[aria-pressed=true] .kai-load-track > span {background: var(--accent)}
+.kai-load-overview {margin: 8px 0 0}
+.kai-load-detail {border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px}
+.kai-load-classes, .kai-load-gaps {list-style: none; padding: 0; margin: 6px 0 0}
+.kai-load-classes li, .kai-load-gaps li {display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; padding: 4px 0; font-size: 12px; overflow-wrap: anywhere}
+.kai-load-classes li > :first-child, .kai-load-gaps li > :last-child {color: var(--muted); font-variant-numeric: tabular-nums}
+.kai-load-windows {margin-top: 12px}
+.kai-load-windows .text-btn {margin-top: 6px; text-align: left}
+
+@media (max-width: 480px) {
+  .kai-teacher-load {padding: 12px}
+  .kai-load-chart {grid-template-columns: minmax(0, 1fr); gap: 2px}
+  .kai-load-chart button {
+    grid-template-areas: "day bar count"; grid-template-columns: 26px minmax(0, 1fr) 24px;
+    grid-template-rows: auto; gap: 8px; min-height: 44px; padding: 4px 8px;
+  }
+  .kai-load-track {align-self: center; height: 10px; width: 100%; max-width: none}
+  .kai-load-track > span {width: var(--kai-load-fill); height: 100%}
+}
 
 @media (max-width: 700px) {
   .kai-panel {padding: 16px; border-radius: 17px}

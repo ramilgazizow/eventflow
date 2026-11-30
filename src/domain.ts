@@ -4,7 +4,7 @@ import type {KaiCalendarInfo} from './kai-calendar';
 
 export const categories = ['Работа','Учёба','Личное','Встречи','Другое'] as const;
 export const colors: Record<string,string> = {'Работа':'#b7adff','Учёба':'#8dd8ff','Личное':'#E2FF54','Встречи':'#ffbb92','Другое':'#f5a8d9'};
-export type Plan = {id:string;title:string;description:string;start_time:string;end_time:string;timezone:string;location:string;category:string;recurrence_rule:''|'DAILY'|'WEEKLY'|'MONTHLY';reminders:number[];participants:string[];status:'active'|'done'|'cancelled';all_day:boolean;updated_at:string;deleted_at?:string|null;kai?:KaiCalendarInfo};
+export type Plan = {id:string;title:string;description:string;start_time:string;end_time:string;timezone:string;location:string;category:string;recurrence_rule:''|'DAILY'|'WEEKLY'|'MONTHLY';reminders:number[];participants:string[];status:'active'|'done'|'cancelled';all_day:boolean;updated_at:string;deleted_at?:string|null;kai?:KaiCalendarInfo;kai_group?:string|null;kai_key?:string|null};
 export type Occurrence = Plan & {occurrence_start:string;occurrence_end:string;instance_id:string};
 export type Settings = {name:string;timezone:string;theme:'dark'|'light'|'system';notifications:boolean};
 export const defaultSettings:Settings = {name:'',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Moscow',theme:'dark',notifications:false};

@@ -1,0 +1,15 @@
+.analytics-notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.analytics-notice h2 {font-size: 14px; margin-bottom: 4px}
+.analytics-notice p {color: var(--secondary-text); font-size: 12px; line-height: 1.5}
+.analytics-notice .secondary {min-height: 42px}

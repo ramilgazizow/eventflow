@@ -22,7 +22,10 @@ export async function handleKaiRequest(request: Request): Promise<Response> {
     const id = (url.searchParams.get('id') ?? '').trim();
     const form = (url.searchParams.get('form') ?? '').trim();
     if (!validKaiSelection(mode, id, form)) return error(400, 'Выберите результат поиска');
-    return Response.json(await fetchKaiSchedule(mode, id, form), {headers: {'cache-control': 'public, max-age=300'}});
+    const fresh = url.searchParams.get('fresh') === '1';
+    return Response.json(await fetchKaiSchedule(mode, id, form, {cache: fresh ? 'no-store' : 'default'}), {
+      headers: {'cache-control': fresh ? 'no-store' : 'public, max-age=300'},
+    });
   } catch {
     return error(502, 'Сайт КАИ сейчас не отвечает. Попробуйте обновить расписание позже.');
   }

@@ -4,6 +4,7 @@ import {ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Gr
 import {kaiKind, kaiLocation, kaiTimes, type KaiCalendarInfo} from './kai-calendar';
 import {kaiPages, kaiZone, type KaiMode, type KaiSelection} from './kai-types';
 import {kaiSelectionKey, sameKaiSelection, searchKai, useKaiSchedule, type KaiScheduleState} from './useKaiSchedule';
+import {KaiTeacherLoad} from './KaiTeacherLoad';
 import './kai.css';
 
 function ScheduleSearch({mode, onSelect}: {mode: KaiMode; onSelect: (choice: KaiSelection) => void}) {
@@ -58,18 +59,21 @@ export function KaiScheduleStatus({state}: {state: KaiScheduleState}) {
   </div>;
 }
 
-export function KaiPage({myGroup, mySchedule, onGroup, onCalendar}: {
-  myGroup: KaiSelection | null; mySchedule: KaiScheduleState;
-  onGroup: (choice: KaiSelection | null) => void; onCalendar: () => void;
+export function KaiPage({pinned, pinnedState, onPin, onCalendar}: {
+  pinned: KaiSelection | null; pinnedState: KaiScheduleState;
+  onPin: (choice: KaiSelection | null) => void; onCalendar: () => void;
 }) {
-  const [mode, setMode] = useState<KaiMode>('group');
+  const [mode, setMode] = useState<KaiMode>(pinned?.mode ?? 'group');
   const [selected, setSelected] = useState<Partial<Record<KaiMode, KaiSelection>>>({});
   const [week, setWeek] = useState(() => DateTime.now().setZone(kaiZone).startOf('week'));
-  const [openedGroup, setOpenedGroup] = useState(false);
-  const choice = selected[mode] ?? (mode === 'group' ? myGroup : null);
-  const isMyGroup = sameKaiSelection(choice, myGroup);
-  const lookedUp = useKaiSchedule(isMyGroup ? null : choice);
-  const state = isMyGroup ? mySchedule : lookedUp;
+  const [justPinned, setJustPinned] = useState(false);
+  const pinnedInMode = pinned?.mode === mode ? pinned : null;
+  const choice = selected[mode] ?? pinnedInMode;
+  const isPinned = sameKaiSelection(choice, pinned);
+  const lookedUp = useKaiSchedule(isPinned ? null : choice);
+  const state = isPinned ? pinnedState : lookedUp;
+  const myGroup = pinned?.mode === 'group' ? pinned : null;
+  const pinLabel = pinned ? 'Закрепить вместо текущего' : mode === 'teacher' ? 'Закрепить моё расписание' : 'Сделать моей группой';
   const weekEnd = week.plus({days: 6});
   const start = week.toISODate()!;
   const end = weekEnd.toISODate()!;
@@ -85,26 +89,27 @@ export function KaiPage({myGroup, mySchedule, onGroup, onCalendar}: {
     <section className="kai-panel" aria-label="Поиск по расписанию">
       <div className="segmented kai-modes" role="group" aria-label="Вид расписания">
         {(['group','teacher'] as const).map(value => <button key={value} type="button" aria-pressed={mode === value}
-          className={mode === value ? 'selected' : ''} onClick={() => {setMode(value); setOpenedGroup(false);}}>
+          className={mode === value ? 'selected' : ''} onClick={() => {setMode(value); setJustPinned(false);}}>
           {value === 'group' ? 'По группе' : 'По преподавателю'}
         </button>)}
       </div>
-      <ScheduleSearch key={mode} mode={mode} onSelect={item => {setSelected(previous => ({...previous, [mode]: item})); setOpenedGroup(false);}}/>
-      {mode === 'group' && myGroup && !isMyGroup && <button className="text-btn" type="button"
-        onClick={() => {setSelected(previous => ({...previous, group: myGroup})); setOpenedGroup(false);}}>Моя группа {myGroup.label}</button>}
+      <ScheduleSearch key={mode} mode={mode} onSelect={item => {setSelected(previous => ({...previous, [mode]: item})); setJustPinned(false);}}/>
+      {pinnedInMode && !isPinned && <button className="text-btn" type="button"
+        onClick={() => {setSelected(previous => ({...previous, [mode]: pinnedInMode})); setJustPinned(false);}}>
+        {mode === 'group' ? 'Моя группа ' : 'Моё расписание · '}{pinnedInMode.label}
+      </button>}
     </section>
     {choice && <section className="kai-panel kai-results" aria-label="Занятия">
       <div className="kai-result-head">
         <div><h2>{mode === 'group' ? 'Группа ' : ''}{choice.label}</h2><span className="hint">Время КАИ (МСК)</span></div>
-        {mode === 'group' && (isMyGroup
-          ? <div className="kai-group-actions"><span className="kai-saved"><Check size={15}/>Моя группа</span>
+        {isPinned
+          ? <div className="kai-group-actions"><span className="kai-saved"><Check size={15}/>{mode === 'group' ? 'Моя группа' : 'Моё расписание'}</span>
             <button className="text-btn" onClick={onCalendar} type="button">В календарь <ArrowUpRight size={15}/></button>
-            <button className="text-btn kai-remove" type="button" onClick={() => {setSelected(previous => ({...previous, group: choice})); onGroup(null); setOpenedGroup(false);}}>Открепить</button></div>
-          : <button className="secondary" type="button" disabled={!state.data?.lessons.length}
-            onClick={() => {onGroup(choice); setOpenedGroup(true);}}>Сделать моей группой</button>
-        )}
+            <button className="text-btn kai-remove" type="button" onClick={() => {setSelected(previous => ({...previous, [mode]: choice})); onPin(null); setJustPinned(false);}}>Открепить</button></div>
+          : <button className="secondary" type="button" disabled={!state.data}
+            onClick={() => {onPin(choice); setJustPinned(true);}}>{pinLabel}</button>}
       </div>
-      {openedGroup && isMyGroup && <p className="hint" role="status">Пары добавлены в календарь на этом устройстве.</p>}
+      {justPinned && isPinned && <p className="hint" role="status">Закреплённое расписание видно в календаре на этом устройстве.</p>}
       <KaiScheduleStatus state={state}/>
       {state.data && <>
         <div className="kai-weekbar">
@@ -113,6 +118,8 @@ export function KaiPage({myGroup, mySchedule, onGroup, onCalendar}: {
           <button className="icon-btn" type="button" aria-label="Следующая неделя" onClick={() => setWeek(week.plus({weeks: 1}))}><ChevronRight size={18}/></button>
           <button className="text-btn" type="button" onClick={() => setWeek(DateTime.now().setZone(kaiZone).startOf('week'))}>Эта неделя</button>
         </div>
+        {mode === 'teacher' && <KaiTeacherLoad key={kaiSelectionKey(choice) + ':' + start} week={week}
+          schedule={state.data} group={myGroup} groupSchedule={pinnedState} onFindGroup={pinned ? undefined : () => setMode('group')}/>}
         {visibleDates.length ? visibleDates.map(date => <section key={date} className="kai-day">
           <h3>{DateTime.fromISO(date, {zone: kaiZone}).setLocale('ru').toFormat('cccc, d MMMM')}</h3>
           <ul>{visible.filter(lesson => lesson.date === date).map(lesson => <li key={JSON.stringify(lesson)}>
@@ -140,6 +147,7 @@ export function KaiLessonDetail({info, zone}: {info: KaiCalendarInfo; zone: stri
     <div className="detail-meta"><CalendarDays size={18}/>{start.setZone(zone).setLocale('ru').toFormat('cccc, d MMMM yyyy')}</div>
     <div className="detail-meta"><Clock3 size={18}/>{start.setZone(zone).toFormat('HH:mm')} — {end.setZone(zone).toFormat('HH:mm')}<small>{zone}</small></div>
     {lesson.teacher && <p className="detail-meta">{lesson.teacher}</p>}
+    {lesson.groups.length > 0 && <p className="detail-meta">Группы: {lesson.groups.join(', ')}</p>}
     {kaiLocation(lesson) && <div className="detail-meta"><MapPin size={18}/>{kaiLocation(lesson)}</div>}
     {conflicts.length > 0 && <section className="kai-conflicts">
       <h3>Пересечения с личными планами</h3>

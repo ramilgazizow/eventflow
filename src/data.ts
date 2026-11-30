@@ -1,4 +1,4 @@
-import {createClient, type SupabaseClient} from '@supabase/supabase-js';
+import {createClient, FunctionsHttpError, type SupabaseClient} from '@supabase/supabase-js';
 import {defaultSettings,seedEvents,type Plan,type Settings} from './domain';
 import projectConfig from './project-config.json';
 export function readLocal<T>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
@@ -14,5 +14,15 @@ export async function fetchEvents(userId:string):Promise<Plan[]>{
 }
 export async function saveCloud(e:Plan){const {error}=await db!.rpc('save_event',{p_event:e});if(error)throw error;}
 export async function deleteCloud(id:string){const {error}=await db!.rpc('delete_event',{p_id:id});if(error)throw error;}
-export async function calendarAction(action:string,extra:Record<string,unknown>={}){if(!db)throw Error('Подключение календаря сейчас недоступно.');const {data,error}=await db.functions.invoke('google-calendar',{body:{action,...extra}});if(error)throw Error('Не удалось выполнить действие с Google Calendar. Попробуйте ещё раз.');if(data.error)throw Error(data.error);return data;}
+export async function calendarAction(action:string,extra:Record<string,unknown>={}){
+ if(!db)throw Error('Подключение календаря сейчас недоступно.');
+ const {data,error}=await db.functions.invoke('google-calendar',{body:{action,...extra}});
+ if(error){
+  const detail=error instanceof FunctionsHttpError ? await error.context.json().catch(()=>null) : null;
+  if(typeof detail?.error==='string'&&!detail.error.startsWith('Ошибка базы данных:'))throw Error(detail.error);
+  throw Error('Не удалось выполнить действие с Google Calendar. Попробуйте ещё раз.');
+ }
+ if(data.error)throw Error(data.error);
+ return data;
+}
 export function download(content:string,name:string,type='text/calendar;charset=utf-8'){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
